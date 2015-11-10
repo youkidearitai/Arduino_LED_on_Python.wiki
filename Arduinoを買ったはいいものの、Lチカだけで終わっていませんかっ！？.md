@@ -18,6 +18,9 @@ Arduinoを買いました？そしたらArduino IDEをインストールして�
 
 そしたら以下の画像のように配線してみてください！
 
++ タクトスイッチはブレッドボードの真ん中にある凹みをまたぐように差し込みます。
++ LEDは長い方と9番ピンとつなぎます。
+
 ![配線図](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/master/images/Arduino-part-1-bread-board.png)
 
 ## よし、実行してみるぞ
