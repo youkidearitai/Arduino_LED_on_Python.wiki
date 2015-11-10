@@ -1,0 +1,64 @@
+# Arduinoを買ったWebエンジニアのみなさまようこそ
+
+このリポジトリは、Lチカを工夫してもっとArduinoを楽しんでもらうことを目的に作りました。というのはタテマエで女子大生に「てきめんさんArduinoで作ってくださいよ〜」と言われちゃったのが始まりですてへぺろ(・ω<)
+
+## Pythonは持ってますよね！？
+
+Webエンジニアの皆様であれば、おそらくPythonは持ってると思います。MacやLinuxではあるし…あ、Windowsでしたら、インストールしてくださいっ！インストール方法はググれっ！
+
+<https://www.python.org/>
+
+## よし、Arduinoだ！！
+
+Arduinoを買いました？そしたらArduino IDEをインストールして下さい！インストール方法はググれっ！
+
+<http://arduino.cc/>
+
+## よし、スイッチ作るぞ
+
+そしたら以下の画像のように配線してみてください！
+
+![](./images/Arduino-part-1-bread-board.png)
+
+## よし、実行してみるぞ
+
+### ArduinoとPCとをつなぐ
+
+ぼくのリポジトリをcloneして、reporter.pyの以下の部分を変更して下さい！ここでは、シリアル通信でArduinoとPCとを接続しています。
+
+    # Arduinoとシリアル通信でつなぐ。第一引数の部分はArduino IDEの右下を参照。
+    # WindowsならCOMなんとかMac/Linuxなら/dev/で始まる。
+    ser = serial.Serial('/dev/cu.usbmodem1421', 9600);
+
+### 点灯・消灯を繰り返す普通の動作に切り替える
+
+reporter.pyの以下の部分のコードにある、random_write.RandomWrite()の行をコメントアウトして、on\_Off.OnOff()のコメントをとっちゃいましょう！
+
+    #p = printer.Printer()
+    #p = on_off.OnOff()
+    p = random_write.RandomWrite()
+    #p = hundred_push.HundredPush()
+
+そうすると、以下のようになるはずです！
+
+    #p = printer.Printer()
+    p = on_off.OnOff()
+    #p = random_write.RandomWrite()
+    #p = hundred_push.HundredPush()
+
+これで実行してみてください。
+
+    $ python reporter.py
+
+つくったボタンを押したら点灯・消灯を繰り返すはずです！そうしたら成功です！おめでとうございます！
+
+## いろいろいじってみよう
+
+この4つのモジュールは、それぞれボタンを押すと違う動作をします。Pythonのプログラムを変えるだけで、こんなにも色々な動作ができるんです。すごいでしょ？
+
+    #p = printer.Printer()
+    p = on_off.OnOff()
+    #p = random_write.RandomWrite()
+    #p = hundred_push.HundredPush()
+
+これを更にネットに繋いでAPI叩いたり、ツイートしてみたりするといいかもですね！
