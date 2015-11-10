@@ -18,7 +18,7 @@ Arduinoを買いました？そしたらArduino IDEをインストールして�
 
 そしたら以下の画像のように配線してみてください！
 
-![](./images/Arduino-part-1-bread-board.png)
+![配線図](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/master/images/Arduino-part-1-bread-board.png)
 
 ## よし、実行してみるぞ
 
