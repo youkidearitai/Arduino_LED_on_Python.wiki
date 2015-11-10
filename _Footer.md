@@ -1,0 +1,1 @@
+Written By てきめん \(tekimen\) [てきとうなさいと。べぇたばん](http://tekitoh-memdhoi.info)
