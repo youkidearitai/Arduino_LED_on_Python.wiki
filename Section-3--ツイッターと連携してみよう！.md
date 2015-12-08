@@ -37,4 +37,21 @@ ArduinoとPCのPythonとをシリアル通信でつなげることができま�
                     resource_owner_key='ownerkey',
                     resource_owner_secret='ownersecret')
 
-client\_keyには
+\'client\_key\'には「Consumer Key (API Key)」を、\'client\_secret\'には「Consumer Secret (API Secret)」を、resource\_owner\_keyには「Access Token」を、\'ownersecret\'には「Access Token Secret」を入力してください。
+
+そして、reporter.pyのmodesに含めましょう。
+
+    modes = [
+        on_off.OnOff(),
+        random_write.RandomWrite(),
+        hundred_push.HundredPush(),
+        ahiruyaki.Ahiruyaki()
+    ]
+
+あひる焼きができるようになっているはずです！
+
+# あひる焼きでIoT！！
+
+やりましたね！！これでInternet of Things、略してIoTができるようになりました！今回はあひる焼きであひるを焼いただけですが、ツイートができるようになったわけですから、例えばRaspberry Piを使って部屋の温度を測るとかあると面白そうですね。
+
+今度は何をしましょうか。あなたならなにします？ぼくにアイデアくれるとうれしいな。
