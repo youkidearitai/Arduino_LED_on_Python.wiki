@@ -8,6 +8,12 @@
 
 加速度センサーです。これを使うと、ものの移動、振動が測れるよ。えっ、それだけじゃわからない…？まあ、まずはやってみましょう。
 
+## Arduino側
+
+回路を組んでみましょう。今回は実写で！
+
+
+
 ## 移動してるの？
 
 Pythonのプログラムである、[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)を起動してみましょう。
