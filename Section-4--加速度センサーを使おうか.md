@@ -18,15 +18,33 @@
 
 ### ソフトウェア
 
-[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)
+[acceleration.ino](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/acceleration.ino)をスケッチしてください。とはいえ、ただ単純に受け取った値（電圧）をシリアル通信で送るだけですけどね。
 
-## 移動してるの？
+Arduinoのシリアルモニタを開いて、以下の画像のようになっていればOKです！おそらく、カンマ区切りで数値が表示されていてそのうち1つの値が100ほど大きい状態になっているのではないでしょうか。
 
-Pythonのプログラムである、[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)を起動してみましょう。
+![シリアル通信しているスクリーンショット](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/version3/images/accelerator_serial_monitor.png)
+
+## サーバー側
+
+GUI用のライブラリをインストールするのも大変ですし、今回はWebブラウザを使いましょうか。そのためにHTTPとWebSocketサーバーを作りましょう。
+
+### WebSocketとは
+
+WebSocketとは、リアルタイムで通信することのできるプロトコルのことです。HTTPは要求（リクエスト）を送って応答（レスポンス）を返すプロトコルのため、リアルタイムには向かなかったのですが、WebSocketの登場のおかげでリアルタイムのWebアプリケーションを作ることが可能になりました。
+
+### Python
+
+Pythonのプログラムである、[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)を書いてみましょう。
 
 あっ、シリアル通信してるので、以下の部分をArduino IDEと同じものにそろえてくださいね。
 
     ser = serial.Serial('/dev/cu.usbserial-A90173KX', 9600);
+
+プログラムを読んでみるとわかるかと思いますが、ここでも、シリアル通信で受け取った値をそのままWebSocketに流してます。
+
+### ブラウザ側
+
+HTML5でページを作ります。[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/graph_socket.html)というHTMLのテンプレートをサーバー側で読み込んでいます。JavaScriptを使ってグラフを表示させます。また、ここでこれからお話する各種の計算を行っています。
 
 ### さて、プログラムを起動してみましょう
 
@@ -46,6 +64,9 @@ Pythonのプログラムである、[accelerator.py](https://github.com/youkidea
 
 マイナスの加速によって減速し、最終的に速度がゼロになるというわけですね。
 
-##### 蛇足
+#### プログラムで検知してみよう
 
-ちなみにですが、先ほどのぼくの勘違いのことを「素朴理論」といいます。この素朴理論を修正していくのが学校の役割とされていて、子どもが経験上培った経験を理論によって修正していくことこそが発達に大事なことなのです。
+加速度から方向を検知してみましょう。そうすることでどの方向へ行くかわかるかもしれません。簡単にアルゴリズムを考えてみました。一番大きい加速度と一番小さい加速度をとって、大きくなった加速度と小さくなった加速度の出た順から方向を求めてみました。「x move」「y move」と出るはずです。たまに間違えますが。
+
+### 分度器作ってみるか
+
