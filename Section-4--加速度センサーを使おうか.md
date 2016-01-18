@@ -10,9 +10,15 @@
 
 ## Arduino側
 
+### ハードウェア
+
 回路を組んでみましょう。今回は実写で！
 
+![配線図](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/version3/images/accelerator.jpg)
 
+### ソフトウェア
+
+[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)
 
 ## 移動してるの？
 
