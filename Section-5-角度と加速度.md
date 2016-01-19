@@ -86,20 +86,63 @@ __とりあえず迷ったら直角三角形引け__
 
     // 角度を求める関数
     function degress(x, z) {
-        // x軸とy軸に対してなにも加速させてない時のデフォルト値
-        var xy_base = 1.65 / (5 / 1024);
-        // z軸に対してなにも加速させてない時のデフォルト値
-        var z_base = 2.31 / (5 / 1024);
+        // なにも加速させてない時のデフォルト値
+        var base = 1.65 / (5 / 1024);
         // アークタンジェントを求める
-        var radian = Math.atan2(x - xy_base, z - z_base);
+        var radian = Math.atan2(x - base, z - base);
         // ラジアンから角度へ変更し、値を0から360になるように調整
         return radian * (180 / Math.PI) + 180;
+    }
+
+パイチャートを追加するので、パイチャートを作るため以下のコードを追加します。
+
+    var pie = d3.layout.pie()
+        .sort(null);
+
+    var arc = d3.svg.arc()
+        .innerRadius(50)
+        .outerRadius(100);
+
+    var colorX = d3.scale.ordinal()
+          .range(["red","green"]);
+
+    var colorY = d3.scale.ordinal()
+          .range(["orange","blue"]);
+
+    function circleY(degress) {
+        stage
+            .append("g")
+            .attr("class", "circle")
+            .selectAll("path")
+            .data(pie([degress / 360 * 100, (360 - degress) / 360 * 100]))
+            .enter()
+            .append("path")
+            .attr("transform", "translate(700, 500)")
+            .attr("d", function(c) { return arc(c); })
+            .attr("fill",function(d) { return colorY(d.data); }); 
+    }
+
+    function circleX(degress) {
+        stage
+            .append("g")
+            .attr("class", "circle")
+            .selectAll("path")
+            .data(pie([degress / 360 * 100, (360 - degress) / 360 * 100]))
+            .enter()
+            .append("path")
+            .attr("transform", "translate(450, 500)")
+            .attr("d", function(c) { return arc(c); })
+            .attr("fill",function(d) { return colorX(d.data); }); 
     }
 
 socket.onmessageメソッドに以下を追加します。
 
         textUpdate(degress(values[1], values[3]), 200, 30);
         textUpdate(degress(values[2], values[3]), 200, 50);
+
+        stage.selectAll(".circle").remove();
+        circleX(degress(values[1], values[3]));
+        circleY(degress(values[2], values[3]));
 
 ちなみに、三角関数で使うのは角度ではなくラジアンです。ラジアンとは角度と同じく角の大きさを測る単位です。コンピューターではラジアンが使われます。その理由は、角度よりもラジアンのほうが例えば45度斜めの線を引きたい時のx座標とy座標を求めるのが楽なためです。ラジアンなら掛け算すればいいだけですし。
 
