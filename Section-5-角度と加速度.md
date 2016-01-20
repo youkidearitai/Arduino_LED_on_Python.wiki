@@ -97,6 +97,8 @@ __とりあえず迷ったら直角三角形引け__
 パイチャートを追加するので、パイチャートを作るため以下のコードを追加します。
 
     var pie = d3.layout.pie()
+        .startAngle(-90 * (Math.PI / 180))
+        .endAngle(270 * (Math.PI / 180))
         .sort(null);
 
     var arc = d3.svg.arc()
