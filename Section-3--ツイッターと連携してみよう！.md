@@ -37,7 +37,7 @@ ArduinoとPCのPythonとをシリアル通信でつなげることができま�
                     resource_owner_key='ownerkey',
                     resource_owner_secret='ownersecret')
 
-\'client\_key\'には「Consumer Key (API Key)」を、\'client\_secret\'には「Consumer Secret (API Secret)」を、resource\_owner\_keyには「Access Token」を、\'ownersecret\'には「Access Token Secret」を入力してください。
+'client\_key'には「Consumer Key (API Key)」を、'client\_secret'には「Consumer Secret (API Secret)」を、resource\_owner\_keyには「Access Token」を、'ownersecret'には「Access Token Secret」を入力してください。
 
 そして、reporter.pyのmodesに含めましょう。
 
