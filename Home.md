@@ -11,7 +11,7 @@ URLはあくまでも参考（秋月電子さんへのリンク）です。パ�
     + 330Ω <http://akizukidenshi.com/catalog/g/gR-25331/>
     + 1kΩ <http://akizukidenshi.com/catalog/g/gR-25102/>
     + 10kΩ <http://akizukidenshi.com/catalog/g/gR-25103/>
-+ ジャンパワイヤ <http://akizukidenshi.com/catalog/g/gC-05159/>
++ ジャンパーコード <http://akizukidenshi.com/catalog/g/gC-05159/>
 + ブレッドボード <http://akizukidenshi.com/catalog/g/gP-05294/>
 + タクトスイッチ <http://akizukidenshi.com/catalog/g/gP-01282/>
 + LED <http://akizukidenshi.com/catalog/g/gI-00624/>
