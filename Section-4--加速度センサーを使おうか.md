@@ -23,7 +23,7 @@
 
 ### ソフトウェア
 
-[acceleration.ino](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/acceleration.ino)をスケッチしてください。とはいえ、ただ単純に受け取った値（電圧）をシリアル通信で送るだけですけどね。
+[acceleration.ino](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section4/acceleration.ino)をスケッチしてください。とはいえ、ただ単純に受け取った値（電圧）をシリアル通信で送るだけですけどね。
 
 Arduinoのシリアルモニタを開いて、以下の画像のようになっていればOKです！おそらく、カンマ区切りで数値が表示されていてそのうち1つの値が100ほど大きい状態になっているのではないでしょうか。
 
@@ -41,7 +41,7 @@ WebSocketとは、リアルタイムで通信することのできるプロト�
 
 ### Python
 
-Pythonのプログラムである、[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/accelerator_sensor.py)を書いてみましょう。
+Pythonのプログラムである、[accelerator.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section4/accelerator_sensor.py)を書いてみましょう。
 
 あっ、シリアル通信してるので、以下の部分をArduino IDEと同じものにそろえてくださいね。
 
@@ -51,7 +51,7 @@ Pythonのプログラムである、[accelerator.py](https://github.com/youkidea
 
 ### ブラウザ側
 
-HTML5でページを作ります。[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version3/graph_socket.html)というHTMLのテンプレートをサーバー側で読み込んでいます。JavaScriptを使ってグラフを表示させます。また、ここでこれからお話する各種の計算を行っています。
+HTML5でページを作ります。[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section4/graph_socket.html)というHTMLのテンプレートをサーバー側で読み込んでいます。JavaScriptを使ってグラフを表示させます。また、ここでこれからお話する各種の計算を行っています。
 
 ### さて、プログラムを起動してみましょう
 
