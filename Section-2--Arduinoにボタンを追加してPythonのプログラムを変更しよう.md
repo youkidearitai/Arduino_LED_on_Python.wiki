@@ -2,7 +2,6 @@
 
 前回でLEDの動作をPythonで制御できるようになったとは言ったものの、モジュールを変えるたびにプログラムを止めてコメントアウトしてコメントを外して…とか繰り返すのめんどいと思いませんか？
 
-    #p = printer.Printer()
     p = on_off.OnOff()
     #p = random_write.RandomWrite()
     #p = hundred_push.HundredPush()
@@ -59,7 +58,6 @@ loop関数にもコードを加えます。機能を切り替えるタクトス�
 
 まず、以下の行を配列（Pythonではリスト）に書き換えちゃいます。
 
-    #p = printer.Printer()
     p = on_off.OnOff()
     #p = random_write.RandomWrite()
     #p = hundred_push.HundredPush()
@@ -69,8 +67,7 @@ loop関数にもコードを加えます。機能を切り替えるタクトス�
     modes = [
         on_off.OnOff(),
         random_write.RandomWrite(),
-        hundred_push.HundredPush(),
-        printer.Printer()
+        hundred_push.HundredPush()
     ]
     mode = 0
     p = modes[mode]
