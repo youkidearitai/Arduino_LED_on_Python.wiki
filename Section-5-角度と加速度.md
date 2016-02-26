@@ -18,7 +18,7 @@
 
 __たまに間違えます。__そんな程度のアルゴリズムです。
 
-[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version4/graph_socket.html)を修正します。
+[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section5/graph_socket.html)を修正します。
 
     // 加速度からどの方向で動いているのか求める関数
     function direction(key) {
@@ -82,7 +82,7 @@ __とりあえず迷ったら直角三角形引け__
 
 というわけで、アークタンジェントを使った分度器です。
 
-[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/version5/graph_socket.html)にコードを追加します。
+[graph_socket.html](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section5/graph_socket.html)にコードを追加します。
 
     // 角度を求める関数
     function degress(x, z) {
