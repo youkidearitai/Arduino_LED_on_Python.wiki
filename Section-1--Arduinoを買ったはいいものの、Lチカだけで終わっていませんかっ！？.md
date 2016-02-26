@@ -40,6 +40,8 @@ Arduinoを買いました？そしたらArduino IDEをインストールして�
 
 ArduinoをUSBにつなげて、Arduino IDEを起動しておいてください。そのときに「ツール」「ポート」からArduinoへのポートを選択してください。（えっ、Arduinoへのポートってなんですかっていうと…その時教えますね）
 
+プログラムは[button_read.ino](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section1/button_read.ino)を開きます。
+
 ## よし、実行してみるぞ
 
 最初にPythonをいじりますね。Pythonにはお好きなエディタを、ArduinoではArduino IDEをつかいます。
