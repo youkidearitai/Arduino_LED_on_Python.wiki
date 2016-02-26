@@ -1,6 +1,6 @@
 # Arduinoを買ったWebエンジニアのみなさまようこそ
 
-このリポジトリは、Lチカを工夫してもっとArduinoを楽しんでもらうことを目的に作りました。というのはタテマエで女子大生に「てきめんさんArduinoで作ってくださいよ〜」と言われちゃったのが始まりですてへぺろ(・ω<)
+このリポジトリは、Lチカを工夫してもっとArduinoを楽しんでもらうことを目的に作りました。<del>というのはタテマエで女子大生に「てきめんさんArduinoで作ってくださいよ〜」と言われちゃったのが始まりですてへぺろ(・ω<)</del>
 
 ## Pythonは持ってますよね！？
 
@@ -48,7 +48,7 @@ ArduinoをUSBにつなげて、Arduino IDEを起動しておいてください�
 
 ### ArduinoとPCとをつなぐ
 
-ぼくのリポジトリをcloneして、reporter.pyの以下の部分を変更して下さい！ここでは、シリアル通信でArduinoとPCとを接続しています。
+ぼくのリポジトリをcloneして、[reporter.py](https://github.com/youkidearitai/Arduino_LED_on_Python/blob/master/section1/reporter.py)の以下の部分を変更して下さい！ここでは、シリアル通信でArduinoとPCとを接続しています。
 
     # Arduinoとシリアル通信でつなぐ。第一引数の部分はArduino IDEの右下を参照。
     # WindowsならCOMなんとかMac/Linuxなら/dev/で始まる。
@@ -58,14 +58,12 @@ ArduinoをUSBにつなげて、Arduino IDEを起動しておいてください�
 
 reporter.pyの以下の部分のコードにある、random_write.RandomWrite()の行をコメントアウトして、on\_Off.OnOff()のコメントをとっちゃいましょう！
 
-    #p = printer.Printer()
     #p = on_off.OnOff()
     p = random_write.RandomWrite()
     #p = hundred_push.HundredPush()
 
 そうすると、以下のようになるはずです！
 
-    #p = printer.Printer()
     p = on_off.OnOff()
     #p = random_write.RandomWrite()
     #p = hundred_push.HundredPush()
@@ -80,7 +78,6 @@ reporter.pyの以下の部分のコードにある、random_write.RandomWrite()�
 
 この4つのモジュールは、それぞれボタンを押すと違う動作をします。Pythonのプログラムを変えるだけで、こんなにも色々な動作ができるんです。すごいでしょ？
 
-    #p = printer.Printer()
     p = on_off.OnOff()
     #p = random_write.RandomWrite()
     #p = hundred_push.HundredPush()
