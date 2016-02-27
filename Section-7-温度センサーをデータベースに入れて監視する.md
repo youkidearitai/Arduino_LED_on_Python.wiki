@@ -1,14 +1,26 @@
-+ SQLiteで保存したデータを平均化して取得する
-    + GROUP BY strftime("%H")
-    + <https://www.sqlite.org/lang_datefunc.html>
-+ 保存したデータをd3.jsを使ってビジュアル化する
+# 平均を求めましょう
 
-テーブルを作る
+SQLというデータベース言語の得意とするところとして、統一された集合を処理することにあります。平均を求めるとなったらかなり得意です。なのでやってしまいましょう。
 
-    CREATE TABLE temperature(id INTEGER PRIMARY KEY, temperature REAL, created DATE);
-
-分ごとの平均気温を求める
-
-    SELECT strftime("%H:%M", created) as min, AVG(temperature) as avg FROM temperature GROUP BY min;
+    sqlite> SELECT strftime("%H:%M", created) as min, AVG(temperature) as avg FROM temperature GROUP BY min;
     20:51|19.6010668505747
     20:52|19.5898420000001
+
+これは一体どういうことでしょうか…前回でのSELECT文では、約一秒ごとにデータが保存されていっていましたから、そのまま出てきました。しかし、今回は「一分ごとに平均温度が出る」ようになりました。
+
+## GROUP BY と AVG関数
+
+GROUP BY minによって、同じものはmin一行にまとめられます。そして、AVG(temperature)によって、まとめた行の平均が出てきます。集計関数には他にも以下の様なものがあります。もっとあります。
+
++ COUNT
++ SUM
++ MIN
++ MAX
+
+# ビジュアライゼーションしましょうか
+
+データを出力するようにしますか。またHTTPサーバーを作りましょう。今回はリアルタイムである必要性はないと思ったので、そのまま作ってしまいます。必要なら作ってください。
+
+## HTTPサーバー
+
+HTTPサーバーは以下のとおり。
