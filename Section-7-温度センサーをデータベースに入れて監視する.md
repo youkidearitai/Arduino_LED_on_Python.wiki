@@ -21,7 +21,17 @@ GROUP BY minによって、同じものはmin一行にまとめられます。�
 
 データを出力するようにしますか。またHTTPサーバーを作りましょう。今回はリアルタイムである必要性はないと思ったので、そのまま作ってしまいます。必要なら作ってください。
 
++ [サーバーのプログラム](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/master/section7/temperature_server.py)
++ [テンプレート](https://raw.githubusercontent.com/youkidearitai/Arduino_LED_on_Python/master/section7/temperature_template.html)
+
+
 ## HTTPサーバー
 
-HTTPサーバーは以下のとおり。一旦トップページを表示させたら、d3.jsで今日の平均気温を投げてjsonで返してグラフを表示させます。こうしたAPIを設計するのは結構骨が折れますね。どういうデータをどのように提供するのかを計画建てることが必要になるとおもいます。
+一旦トップページを表示させたら、d3.jsで今日の平均気温を投げてjsonで返してグラフを表示させます。こうしたAPIを設計するのは結構骨が折れますね。どういうデータをどのように提供するのかを計画建てることが必要になるとおもいます。
+
+## グラフ
+
+今回は1440回ループさせてますが、これは1分ごとにデータがあるかないかを検索してます。あった場合にはそれを表示して、なかったら25.0をグラフに書き込みます。ホントは色分けできたほうがいいのでしょうけどね。
+
+
 
